@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="dtvb3JrIW632tDL7XKcCdP1Kai4Z8bIafXU2g_sgLfM" />
+  <title>Iňlisçe ↔ Türkmençe Terjimeçi | Aşyr Akmuhammedow</title>
+  <meta name="description" content="Iňlis dilinden Türkmen diline we Türkmen dilinden Iňlis diline çalt we amatly onlaýn terjimeçi saýt." />
+  <style>
+    :root {
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.14);
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --top-banner: #1e293b;
+      --top-banner-text: #f8fafc;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --top-banner: #020617;
+      --top-banner-text: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at top right, var(--accent-soft), transparent 55%),
+                        radial-gradient(circle at bottom left, var(--accent-soft), transparent 55%);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .top-author-bar {
+      width: 100%;
+      background: var(--top-banner);
+      color: var(--top-banner-text);
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    header.app-header {
+      position: relative;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .logo-badge {
+      flex-shrink: 0;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .settings-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 19px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .settings-btn:hover {
+      transform: rotate(25deg);
+    }
+
+    .settings-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 268px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+      z-index: 10000;
+    }
+
+    .settings-popover.open {
+      display: block;
+    }
+
+    .popover-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .color-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .color-swatch.active {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    .theme-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .theme-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .lang-bar {
+      position: relative;
+      z-index: 10;
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-pill {
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .swap-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .translator-card {
+      position: relative;
+      z-index: 5;
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .mini-action {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    textarea.text-area {
+      width: 100%;
+      min-height: 135px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 16px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    textarea.text-area:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    .output-box {
+      min-height: 125px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 16px;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .char-count {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .translate-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .samples-section {
+      margin-top: 14px;
+    }
+
+    .samples-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .samples-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sample-chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .history-card {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .history-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .history-item {
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--bg);
+      margin-bottom: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .history-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .history-src {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .history-dst {
+      font-weight: 600;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-author-bar">SAÝTY DÜZIP TAÝÝARLAN AŞYR AKMUHAMMEDOW</div>
+
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-badge">EN/TM</div>
+        <div>
+          <div class="brand-title">Terjimeçi</div>
+          <div class="brand-sub">Iňlisçe ↔ Türkmençe</div>
+        </div>
+      </div>
+
+      <button type="button" class="settings-btn" id="settingsBtn" aria-label="Sazlamalar">⚙️</button>
+
+      <div class="settings-popover" id="settingsPopover">
+        <div class="popover-label">Reňk saýlaň</div>
+        <div class="color-grid" id="colorGrid">
+          <button type="button" class="color-swatch active" data-color="#2563eb" data-soft="rgba(37, 99, 235, 0.16)" style="background:#2563eb;" title="Gök"></button>
+          <button type="button" class="color-swatch" data-color="#10b981" data-soft="rgba(16, 185, 129, 0.16)" style="background:#10b981;" title="Ýaşyl"></button>
+          <button type="button" class="color-swatch" data-color="#8b5cf6" data-soft="rgba(139, 92, 246, 0.16)" style="background:#8b5cf6;" title="Benewşe"></button>
+          <button type="button" class="color-swatch" data-color="#f97316" data-soft="rgba(249, 115, 22, 0.16)" style="background:#f97316;" title="Mämişi"></button>
+          <button type="button" class="color-swatch" data-color="#ec4899" data-soft="rgba(236, 72, 153, 0.16)" style="background:#ec4899;" title="Gülgüne"></button>
+          <button type="button" class="color-swatch" data-color="#06b6d4" data-soft="rgba(6, 182, 212, 0.16)" style="background:#06b6d4;" title="Firuza"></button>
+        </div>
+
+        <div class="popover-label">Rejim</div>
+        <div class="theme-row">
+          <button type="button" class="theme-btn active" id="lightThemeBtn">☀️ Ak</button>
+          <button type="button" class="theme-btn" id="darkThemeBtn">🌙 Gara</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="lang-bar">
+      <div class="lang-pill" id="sourceLangLabel">Türkmençe (TK)</div>
+      <button type="button" class="swap-btn" id="swapBtn" title="Dilleri çalyş">⇄</button>
+      <div class="lang-pill" id="targetLangLabel">Iňlisçe (EN)</div>
+    </div>
+
+    <main class="translator-card">
+      <div class="box-header">
+        <span id="inputTitle">TÜRKMENÇE TEKST</span>
+        <button type="button" class="mini-action" id="clearBtn">✕ Arassala</button>
+      </div>
+      <textarea class="text-area" id="inputText" maxlength="2000" placeholder="Terjime etmeli sözüňizi ýa-da sözlemiňizi ýazyň..."></textarea>
+
+      <div class="divider"></div>
+
+      <div class="box-header">
+        <span id="outputTitle">IŇLISÇE TERJIME</span>
+        <div>
+          <button type="button" class="mini-action" id="speakBtn">🔊 Diňle</button>
+          <button type="button" class="mini-action" id="copyBtn">📋 Göçür</button>
+        </div>
+      </div>
+      <div class="output-box" id="outputText">Terjime şu ýerde peýda bolar...</div>
+
+      <div class="actions-row">
+        <span class="char-count"><span id="charCount">0</span> / 2000</span>
+        <button type="button" class="translate-btn" id="translateBtn">Terjime et →</button>
+      </div>
+
+      <div class="samples-section">
+        <div class="samples-title">Nusgalar:</div>
+        <div class="samples-list" id="samplesList"></div>
+      </div>
+    </main>
+
+    <section class="history-card">
+      <div class="history-header">
+        <span class="history-title">Soňky terjimeler</span>
+        <button type="button" class="mini-action" id="clearHistoryBtn">Taryhy poz</button>
+      </div>
+      <div id="historyList">
+        <div class="history-src">Heniz terjime ýok.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let direction = "tk-en";
+    let debounceTimer = null;
+
+    const localDictTkToEn = {
+      "salam": "hello",
+      "sag bol": "goodbye",
+      "sag boluň": "thank you",
+      "hawa": "yes",
+      "ýok": "no",
+      "gowy": "good",
+      "erbet": "bad",
+      "men": "i",
+      "sen": "you",
+      "ol": "he/she/it",
+      "biz": "we",
+      "olar": "they",
+      "kitap": "book",
+      "mekdep": "school",
+      "suw": "water",
+      "öý": "home",
+      "dost": "friend",
+      "şäher": "city",
+      "söýgi": "love",
+      "wagty": "time",
+      "wagt": "time",
+      "gün": "day",
+      "giçlik": "night",
+      "gije": "night",
+      "ýagdaýyňyz nähili": "how are you",
+      "köp sag boluň": "thank you very much",
+      "hoş geldiňiz": "welcome"
+    };
+
+    const localDictEnToTk = Object.fromEntries(
+      Object.entries(localDictTkToEn).map(([tk, en]) => [en.split("/")[0], tk])
+    );
+
+    const samples = {
+      "tk-en": [
+        "Salam, ýagdaýlaryňyz nähili?",
+        "Köp sag boluň!",
+        "Türkmenistana hoş geldiňiz",
+        "Bu kitap örän gyzykly"
+      ],
+      "en-tk": [
+        "Hello, how are you?",
+        "Thank you very much!",
+        "Welcome to Turkmenistan",
+        "This book is very interesting"
+      ]
+    };
+
+    const settingsBtn = document.getElementById("settingsBtn");
+    const settingsPopover = document.getElementById("settingsPopover");
+    const swatches = document.querySelectorAll(".color-swatch");
+    const lightThemeBtn = document.getElementById("lightThemeBtn");
+    const darkThemeBtn = document.getElementById("darkThemeBtn");
+    const swapBtn = document.getElementById("swapBtn");
+    const sourceLangLabel = document.getElementById("sourceLangLabel");
+    const targetLangLabel = document.getElementById("targetLangLabel");
+    const inputTitle = document.getElementById("inputTitle");
+    const outputTitle = document.getElementById("outputTitle");
+    const inputText = document.getElementById("inputText");
+    const outputText = document.getElementById("outputText");
+    const charCount = document.getElementById("charCount");
+    const translateBtn = document.getElementById("translateBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const speakBtn = document.getElementById("speakBtn");
+    const samplesList = document.getElementById("samplesList");
+    const historyList = document.getElementById("historyList");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+    function applyColor(color, soft) {
+      document.documentElement.style.setProperty("--accent", color);
+      document.documentElement.style.setProperty("--accent-soft", soft);
+      localStorage.setItem("tr_accent", color);
+      localStorage.setItem("tr_accent_soft", soft);
+      swatches.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.color === color);
+      });
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark", isDark);
+      lightThemeBtn.classList.toggle("active", !isDark);
+      darkThemeBtn.classList.toggle("active", isDark);
+      localStorage.setItem("tr_theme", mode);
+    }
+
+    settingsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      settingsPopover.classList.toggle("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!settingsPopover.contains(e.target) && e.target !== settingsBtn) {
+        settingsPopover.classList.remove("open");
+      }
+    });
+
+    swatches.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyColor(btn.dataset.color, btn.dataset.soft);
+      });
+    });
+
+    lightThemeBtn.addEventListener("click", () => applyTheme("light"));
+    darkThemeBtn.addEventListener("click", () => applyTheme("dark"));
+
+    function renderSamples() {
+      samplesList.innerHTML = "";
+      samples[direction].forEach((phrase) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "sample-chip";
+        chip.textContent = phrase;
+        chip.addEventListener("click", () => {
+          inputText.value = phrase;
+          charCount.textContent = phrase.length;
+          runTranslation();
+        });
+        samplesList.appendChild(chip);
+      });
+    }
+
+    function updateDirectionUI() {
+      if (direction === "tk-en") {
+        sourceLangLabel.textContent = "Türkmençe (TK)";
+        targetLangLabel.textContent = "Iňlisçe (EN)";
+        inputTitle.textContent = "TÜRKMENÇE TEKST";
+        outputTitle.textContent = "IŇLISÇE TERJIME";
+      } else {
+        sourceLangLabel.textContent = "Iňlisçe (EN)";
+        targetLangLabel.textContent = "Türkmençe (TK)";
+        inputTitle.textContent = "IŇLISÇE TEKST";
+        outputTitle.textContent = "TÜRKMENÇE TERJIME";
+      }
+      renderSamples();
+    }
+
+    swapBtn.addEventListener("click", () => {
+      direction = direction === "tk-en" ? "en-tk" : "tk-en";
+      const prevOut = outputText.textContent;
+      if (prevOut && !prevOut.startsWith("Terjime şu ýerde")) {
+        inputText.value = prevOut;
+        charCount.textContent = inputText.value.length;
+      }
+      updateDirectionUI();
+      if (inputText.value.trim()) {
+        runTranslation();
+      }
+    });
+
+    function fallbackTranslate(text, dir) {
+      const dict = dir === "tk-en" ? localDictTkToEn : localDictEnToTk;
+      const clean = text.toLowerCase().replace(/[.,!?]/g, "").trim();
+      if (dict[clean]) {
+        return dict[clean].charAt(0).toUpperCase() + dict[clean].slice(1);
+      }
+      const words = text.split(/(\s+)/);
+      return words
+        .map((part) => {
+          const low = part.toLowerCase().replace(/[.,!?]/g, "");
+          return dict[low] || part;
+        })
+        .join("");
+    }
+
+    async function runTranslation() {
+      const text = inputText.value.trim();
+      if (!text) {
+        outputText.textContent = "Terjime şu ýerde peýda bolar...";
+        return;
+      }
+
+      const [sl, tl] = direction.split("-");
+      outputText.textContent = "Terjime edilýär...";
+
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(text)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const translated = data[0].map((item) => item[0]).join("");
+        outputText.textContent = translated || fallbackTranslate(text, direction);
+      } catch (err) {
+        outputText.textContent = fallbackTranslate(text, direction);
+      }
+
+      saveHistory(text, outputText.textContent, direction);
+    }
+
+    function saveHistory(src, dst, dir) {
+      if (!src || !dst || dst === "Terjime edilýär...") return;
+      const list = JSON.parse(localStorage.getItem("tr_history") || "[]");
+      const filtered = list.filter((item) => !(item.src === src && item.dir === dir));
+      filtered.unshift({ src, dst, dir });
+      localStorage.setItem("tr_history", JSON.stringify(filtered.slice(0, 8)));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = JSON.parse(localStorage.getItem("tr_history") || "[]");
+      if (!list.length) {
+        historyList.innerHTML = '<div class="history-src">Heniz terjime ýok.</div>';
+        return;
+      }
+      historyList.innerHTML = "";
+      list.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.innerHTML = `<div class="history-src">${item.dir.toUpperCase()}: ${escapeHtml(item.src)}</div><div class="history-dst">${escapeHtml(item.dst)}</div>`;
+        div.addEventListener("click", () => {
+          direction = item.dir;
+          updateDirectionUI();
+          inputText.value = item.src;
+          outputText.textContent = item.dst;
+          charCount.textContent = item.src.length;
+        });
+        historyList.appendChild(div);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    inputText.addEventListener("input", () => {
+      charCount.textContent = inputText.value.length;
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        if (inputText.value.trim()) {
+          runTranslation();
+        } else {
+          outputText.textContent = "Terjime şu ýerde peýda bolar...";
+        }
+      }, 650);
+    });
+
+    translateBtn.addEventListener("click", runTranslation);
+
+    clearBtn.addEventListener("click", () => {
+      inputText.value = "";
+      charCount.textContent = "0";
+      outputText.textContent = "Terjime şu ýerde peýda bolar...";
+    });
+
+    copyBtn.addEventListener("click", () => {
+      const txt = outputText.textContent;
+      if (!txt || txt.startsWith("Terjime şu ýerde")) return;
+      navigator.clipboard?.writeText(txt);
+      copyBtn.textContent = "✓ Göçürildi";
+      setTimeout(() => (copyBtn.textContent = "📋 Göçür"), 1400);
+    });
+
+    speakBtn.addEventListener("click", () => {
+      const txt = outputText.textContent;
+      if (!txt || txt.startsWith("Terjime şu ýerde") || !("speechSynthesis" in window)) return;
+      const utter = new SpeechSynthesisUtterance(txt);
+      utter.lang = direction.endsWith("en") ? "en-US" : "tr-TR";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    });
+
+    clearHistoryBtn.addEventListener("click", () => {
+      localStorage.removeItem("tr_history");
+      renderHistory();
+    });
+
+    const savedColor = localStorage.getItem("tr_accent");
+    const savedSoft = localStorage.getItem("tr_accent_soft");
+    if (savedColor && savedSoft) {
+      applyColor(savedColor, savedSoft);
+    }
+    const savedTheme = localStorage.getItem("tr_theme");
+    if (savedTheme) {
+      applyTheme(savedTheme);
+    }
+
+    updateDirectionUI();
+    renderHistory();
+  </script>
+</body>
+</html>
